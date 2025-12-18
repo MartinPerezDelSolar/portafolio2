@@ -1,0 +1,144 @@
+.burbuja-img::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+    left: 48px;
+    top: 2px;
+    width: 34px;
+    height: 20px;
+    border-radius: 60% 80% 60% 80%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.97) 70%, rgba(255,255,255,0.45) 100%);
+    filter: blur(1.2px);
+    opacity: 0.93;
+    box-shadow: 0 0 12px 2px rgba(255,255,255,0.18);
+    transform: rotate(-18deg);
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #fff;
+    color: #222;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 1.2rem 1rem 0.7rem 1rem;
+    background: #fff;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 1.7rem;
+    margin: 0 0 0.3rem 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #7b2ff2;
+}
+
+.burbujas-container {
+    position: fixed;
+    left: 0; right: 0; top: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.burbuja-img {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow:
+        -18px 24px 38px 0 rgba(40,40,60,0.38),
+        0 2px 8px 0 rgba(123,47,242,0.10);
+    border: 4px solid #fff;
+    background: #fff;
+    cursor: pointer;
+    opacity: 0.92;
+    transition: box-shadow 0.4s, transform 0.5s, opacity 0.5s;
+    z-index: 2;
+    will-change: transform, left, top;
+    overflow: hidden;
+}
+
+.burbuja-img::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 28px;
+    height: 14px;
+    background: linear-gradient(120deg, rgba(255,255,255,0.95) 60%, rgba(255,255,255,0.15) 100%);
+    border-radius: 60% 80% 60% 80%;
+    filter: blur(2px);
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 10;
+}
+.burbuja-img:hover {
+    box-shadow:
+        -24px 32px 64px 0 rgba(40,40,60,0.45),
+        0 8px 32px 0 rgba(123,47,242,0.18);
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+
+}
+
+@keyframes borde-iluminado-circular {
+    to {
+        --angle: 360deg;
+    }
+}
+
+.overlay-burbuja {
+    position: fixed;
+    left: 0; right: 0; top: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(30,30,30,0.85);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s;
+    cursor: zoom-out;
+}
+.overlay-burbuja img {
+    max-width: 92vw;
+    max-height: 92vh;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 80px 0 rgba(0,0,0,0.45);
+    background: #fff;
+    transition: transform 0.4s;
+    transform: scale(0.8);
+}
+.overlay-burbuja.mostrar img {
+    transform: scale(1);
+}
+.overlay-burbuja.ocultar {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    .burbuja-img {
+        width: 60px;
+        height: 60px;
+    }
+    .overlay-burbuja img {
+        max-width: 98vw;
+        max-height: 70vh;
+    }
+}
